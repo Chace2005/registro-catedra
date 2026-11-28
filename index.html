@@ -251,6 +251,7 @@
     </div>
 
     <section class="card">
+      <div id="turno-bar" class="sec-bar hidden" style="margin-bottom:12px"></div>
       <div class="toolbar">
         <div class="toolbar-left">
           <input id="f-search" type="search" placeholder="Buscar tema o fecha..." oninput="renderTable()">
@@ -306,7 +307,8 @@ const CATALOGO_UPE = [
   { id: "upe_1c", label: "1° C — Histología", sub: "Mié / Mar", file: "data/upe_1c.json" },
   { id: "upe_1d", label: "1° D — Histología", sub: "Mar / Jue", file: "data/upe_1d.json" },
   { id: "upe_1e", label: "1° E — Histología", sub: "Jue / Vie", file: "data/upe_1e.json" },
-  { id: "upe_1f", label: "1° F — Histología", sub: "Vie / Sáb (F7)", file: "data/upe_1f.json" }
+  { id: "upe_1f", label: "1° F — Histología", sub: "Vie / Sáb (F7)", file: "data/upe_1f.json" },
+  { id: "upe_1g", label: "1° G — Histología", sub: "Lun / 4 turnos", file: "data/upe_1g.json" }
 ];
 
 const ENTRIES = {
@@ -370,8 +372,55 @@ const OPCIONES = {
 let activeUni = "upe";
 let activeSecId = "upe_1b";
 let activeTab = "teoria";
+let activeTurno = "sabado";
 let baseData = {};
 let states = {};
+
+function getActiveList(st, tipo) {
+  if (tipo === "practica" && st.practica_turnos) {
+    const keys = Object.keys(st.practica_turnos);
+    if (!st.practica_turnos[activeTurno]) activeTurno = keys[0];
+    return st.practica_turnos[activeTurno].items;
+  }
+  return st[tipo];
+}
+
+function getSentBucket(st, tipo) {
+  if (tipo === "practica" && st.practica_turnos) {
+    const k = `practica_${activeTurno}`;
+    if (!st.sent[k]) st.sent[k] = {};
+    return st.sent[k];
+  }
+  if (!st.sent[tipo]) st.sent[tipo] = {};
+  return st.sent[tipo];
+}
+
+function renderTurnoBar() {
+  const bar = document.getElementById("turno-bar");
+  const st = cur();
+  if (activeTab !== "practica" || !st.practica_turnos) {
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+    return;
+  }
+  bar.classList.remove("hidden");
+  bar.innerHTML = `<span style="font-size:.82rem;font-weight:700;color:var(--muted)">Turno de Práctica:</span>` +
+    Object.entries(st.practica_turnos).map(([k, info]) => {
+      const b = st.sent[`practica_${k}`] || {};
+      const done = info.items.filter(x => b[x.fecha]).length;
+      return `<button class="sec-chip ${k === activeTurno ? "active" : ""}" style="padding:6px 12px;font-size:.82rem" onclick="selectTurno('${k}')">
+        <span>${info.label}</span>
+        <span class="sec-badge">${done}/${info.items.length}</span>
+      </button>`;
+    }).join("");
+}
+
+function selectTurno(k) {
+  activeTurno = k;
+  updateStats();
+  renderTurnoBar();
+  renderTable();
+}
 
 function storeKey(secId) {
   return `portal_registro_catedra_${secId}_v1`;
@@ -390,6 +439,7 @@ function loadSecState(secId, initial) {
         config: { ...initial.config, ...(parsed.config || {}), docente: (parsed.config && parsed.config.docente) || globalDocente || initial.config.docente || "" },
         teoria: parsed.teoria || structuredClone(initial.teoria),
         practica: parsed.practica || structuredClone(initial.practica),
+        practica_turnos: parsed.practica_turnos || (initial.practica_turnos ? structuredClone(initial.practica_turnos) : undefined),
         sent: parsed.sent || { teoria: {}, practica: {} }
       };
     }
@@ -423,8 +473,10 @@ function renderSecBar() {
     const st = states[sec.id];
     let badge = sec.sub;
     if (st) {
-      const done = st.teoria.filter(x => st.sent.teoria[x.fecha]).length + st.practica.filter(x => st.sent.practica[x.fecha]).length;
-      const tot = st.teoria.length + st.practica.length;
+      const pList = getActiveList(st, "practica");
+      const pSent = getSentBucket(st, "practica");
+      const done = st.teoria.filter(x => (st.sent.teoria || {})[x.fecha]).length + pList.filter(x => pSent[x.fecha]).length;
+      const tot = st.teoria.length + pList.length;
       badge = `${sec.sub} · ${done}/${tot}`;
     }
     return `<button class="sec-chip ${sec.id === activeSecId ? "active" : ""}" onclick="selectSection('${sec.id}')">
@@ -459,7 +511,11 @@ function defaultObs(item, tipo) {
 
 function formatFecha(iso, tipo) {
   const [y, m, d] = iso.split("-");
-  const pref = tipo === "teoria" ? cur().dia_teoria_corto : cur().dia_practica_corto;
+  const st = cur();
+  let pref = tipo === "teoria" ? st.dia_teoria_corto : st.dia_practica_corto;
+  if (tipo === "practica" && st.practica_turnos && st.practica_turnos[activeTurno]) {
+    pref = st.practica_turnos[activeTurno].corto;
+  }
   return `${pref} ${d}/${m}/${y}`;
 }
 
@@ -568,12 +624,15 @@ function toggleDefaultCb(cfgKey, val, checked) {
 function updateStats() {
   const st = cur();
   ["teoria", "practica"].forEach(tipo => {
-    const total = st[tipo].length;
-    const done = st[tipo].filter(it => st.sent[tipo][it.fecha]).length;
+    const lst = getActiveList(st, tipo);
+    const bucket = getSentBucket(st, tipo);
+    const total = lst.length;
+    const done = lst.filter(it => bucket[it.fecha]).length;
     document.getElementById(`stat-${tipo}`).textContent = `${done} / ${total}`;
     document.getElementById(`bar-${tipo}`).style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
   });
   renderSecBar();
+  renderTurnoBar();
 }
 
 function switchTab(tipo) {
@@ -581,11 +640,12 @@ function switchTab(tipo) {
   document.getElementById("tab-teoria").className = "tab" + (tipo === "teoria" ? " active-teoria" : "");
   document.getElementById("tab-practica").className = "tab" + (tipo === "practica" ? " active-practica" : "");
   renderCheckboxes();
+  renderTurnoBar();
   renderTable();
 }
 
 function updateField(tipo, n, field, val) {
-  const item = cur()[tipo].find(x => x.n === n);
+  const item = getActiveList(cur(), tipo).find(x => x.n === n);
   if (item) {
     item[field] = val;
     persist();
@@ -593,9 +653,9 @@ function updateField(tipo, n, field, val) {
 }
 
 function toggleSent(tipo, fecha, checked) {
-  const st = cur();
-  if (checked) st.sent[tipo][fecha] = true;
-  else delete st.sent[tipo][fecha];
+  const bucket = getSentBucket(cur(), tipo);
+  if (checked) bucket[fecha] = true;
+  else delete bucket[fecha];
   persist();
   updateStats();
   renderTable();
@@ -603,7 +663,7 @@ function toggleSent(tipo, fecha, checked) {
 
 function abrirForm(tipo, n) {
   const st = cur();
-  const item = st[tipo].find(x => x.n === n);
+  const item = getActiveList(st, tipo).find(x => x.n === n);
   if (!item) return;
   if (!(st.config.docente || "").trim()) {
     alert("Primero escribí tu nombre en el campo 'Docente' arriba.");
@@ -612,7 +672,7 @@ function abrirForm(tipo, n) {
   }
   window.open(buildPrefillUrl(item, tipo), "_blank", "noopener");
   if (st.config.automark) {
-    st.sent[tipo][item.fecha] = true;
+    getSentBucket(st, tipo)[item.fecha] = true;
     persist();
     updateStats();
     renderTable();
@@ -624,12 +684,13 @@ function renderTable() {
   const q = (document.getElementById("f-search").value || "").toLowerCase().trim();
   const etapa = document.getElementById("f-etapa").value;
   const estado = document.getElementById("f-estado").value;
-  const list = st[activeTab];
+  const list = getActiveList(st, activeTab);
+  const bucket = getSentBucket(st, activeTab);
   const pillCls = activeTab === "teoria" ? "pill-teoria" : "pill-practica";
   const btnCls = activeTab === "teoria" ? "btn-teoria" : "btn-practica";
 
   const rows = list.filter(it => {
-    const isSent = !!st.sent[activeTab][it.fecha];
+    const isSent = !!bucket[it.fecha];
     if (etapa && it.etapa !== etapa) return false;
     if (estado === "pendiente" && isSent) return false;
     if (estado === "enviado" && !isSent) return false;
@@ -642,7 +703,7 @@ function renderTable() {
 
   const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   document.getElementById("tbody").innerHTML = rows.map(it => {
-    const isSent = !!st.sent[activeTab][it.fecha];
+    const isSent = !!bucket[it.fecha];
     const obs = defaultObs(it, activeTab);
     const optsHtml = OPCIONES.tipo_clase.map(o => `<option value="${esc(o)}" ${it.tipo_clase === o ? "selected" : ""}>${esc(o)}</option>`).join("");
     return `

@@ -10,6 +10,7 @@ Portal web estático (GitHub Pages) para acelerar el llenado de registros docent
   - **1° D**: Teoría (Martes, 34 clases) y Práctica (Jueves, 33 clases) — [`data/upe_1d.json`](data/upe_1d.json)
   - **1° E**: Teoría (Jueves, 34 clases) y Práctica (Viernes, 32 clases) — [`data/upe_1e.json`](data/upe_1e.json)
   - **1° F**: Teoría (Viernes, 33 clases) y Práctica (Sábados, Grupo F7, 34 clases) — [`data/upe_1f.json`](data/upe_1f.json)
+  - **1° G**: Teoría (Lunes, 35 clases) y Práctica en 4 turnos (Sábados, Lunes, Martes y Jueves) — [`data/upe_1g.json`](data/upe_1g.json)
 - **Universidad Privada María Serrana**: módulo preparado para agregar sus cronogramas y formularios o planillas Excel.
 
 ## Uso web (GitHub Pages)

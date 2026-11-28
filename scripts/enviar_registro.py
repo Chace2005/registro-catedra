@@ -195,7 +195,8 @@ def enviar_a_google_forms(form_id: str, item: dict, tipo: str, cfg: dict, fbzx: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Envío rápido o enlaces prellenados para Registro de Cátedra UPE.")
-    parser.add_argument("--seccion", choices=["1a", "1b", "1c", "1d", "1e", "1f"], default="1a", help="Sección UPE: 1a..1f.")
+    parser.add_argument("--seccion", choices=["1a", "1b", "1c", "1d", "1e", "1f", "1g"], default="1a", help="Sección UPE: 1a..1g.")
+    parser.add_argument("--turno", choices=["sabado", "lunes", "martes", "jueves"], default="sabado", help="Turno de práctica (solo para 1g).")
     parser.add_argument("--archivo", default="", help="Ruta personalizada a un archivo JSON en data/.")
     parser.add_argument("--tipo", choices=["teoria", "practica"], required=True)
     parser.add_argument("--docente", default="")
@@ -221,7 +222,10 @@ def main() -> int:
     if args.modalidad:
         cfg["modalidad"] = args.modalidad
 
-    clases = list(datos[args.tipo])
+    if args.tipo == "practica" and "practica_turnos" in datos and args.turno in datos["practica_turnos"]:
+        clases = list(datos["practica_turnos"][args.turno]["items"])
+    else:
+        clases = list(datos[args.tipo])
     if args.fecha:
         clases = [c for c in clases if c["fecha"] == args.fecha]
     if args.desde:
