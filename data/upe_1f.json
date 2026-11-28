@@ -1,0 +1,662 @@
+{
+  "form_id": "1FAIpQLScX-hJf7PEKCSKvNy8oPR7UVH2Bjw8xExb1NNVwDCYg8aaZug",
+  "config": {
+    "docente": "Charli Cédar Gaona Ibarra",
+    "curso": "Primero",
+    "asignatura": "HISTOLOGÍA Y EMBRIOLOGÍA",
+    "seccion": "F",
+    "modalidad": "PRESENCIAL",
+    "duracion_teoria": "4hs",
+    "duracion_practica": "4hs",
+    "grupo_practica": "Grupo F7",
+    "inicio_teoria": [
+      "Preguntas claves",
+      "Lluvia de ideas"
+    ],
+    "desarrollo_teoria": [
+      "Clase magistral interactivo"
+    ],
+    "cierre_teoria": [
+      "Conclusión interactiva"
+    ],
+    "recursos_teoria": [
+      "Computadora",
+      "Cañón proyector",
+      "Materiales didácticos digitales",
+      "Plataforma institucional"
+    ],
+    "inicio_practica": [
+      "Preguntas claves",
+      "Técnicas activas de indagación"
+    ],
+    "desarrollo_practica": [
+      "Trabajo individual y/o grupal",
+      "Aprendizaje cooperativo y/o colaborativo"
+    ],
+    "cierre_practica": [
+      "Observación y registro en lista de Cotejo, Escala o Rúbrica",
+      "Análisis de tareas"
+    ],
+    "recursos_practica": [
+      "Instrumentos de laboratorio",
+      "Materiales didácticos digitales",
+      "Plataforma institucional"
+    ]
+  },
+  "teoria": [
+    {
+      "n": 1,
+      "fecha": "2026-03-06",
+      "unidad": "Unidad I - Introducción a la Histología",
+      "contenido": "Inicio de clases / presentación",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 2,
+      "fecha": "2026-03-13",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Desarrollo de contenidos",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 3,
+      "fecha": "2026-03-20",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Profundización teórico-práctica",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 4,
+      "fecha": "2026-03-27",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Actividades prácticas",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 5,
+      "fecha": "2026-04-10",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Desarrollo de contenidos",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 6,
+      "fecha": "2026-04-17",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Clases + prácticas",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 7,
+      "fecha": "2026-04-24",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Retroalimentación",
+      "evaluacion": "ABP - Casos Clínicos 1P",
+      "tipo_clase": "Retroalimentación",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 8,
+      "fecha": "2026-05-08",
+      "unidad": "Unidad II - Tejido Cartilaginoso y Óseo",
+      "contenido": "Tejido cartilaginoso / óseo",
+      "evaluacion": "ABP - Casos Clínicos 2P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 9,
+      "fecha": "2026-05-22",
+      "unidad": "Unidad II - Tejido Sanguíneo",
+      "contenido": "Tejido sanguíneo",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 10,
+      "fecha": "2026-05-29",
+      "unidad": "Unidad II - Tejido Adiposo",
+      "contenido": "Tejido Adiposo",
+      "evaluacion": "ABP = 5P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 11,
+      "fecha": "2026-06-05",
+      "unidad": "Unidad III - Sistema Cardiovascular",
+      "contenido": "Sistema Cardiovascular",
+      "evaluacion": "ABP - Casos Clínicos 2P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 12,
+      "fecha": "2026-06-19",
+      "unidad": "Primera Etapa - Evaluación Parcial",
+      "contenido": "Primera etapa examen parcial",
+      "evaluacion": "Examen teórico 30P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 13,
+      "fecha": "2026-06-26",
+      "unidad": "Primera Etapa - Retroalimentación",
+      "contenido": "Retroalimentación",
+      "evaluacion": "",
+      "tipo_clase": "Retroalimentación",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 14,
+      "fecha": "2026-07-03",
+      "unidad": "Unidad IV - Sistema Linfático",
+      "contenido": "Sistema Linfático",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 15,
+      "fecha": "2026-07-24",
+      "unidad": "Unidad V - Sistema Respiratorio",
+      "contenido": "Sistema Respiratorio",
+      "evaluacion": "ABP - Casos clínicos - Debate 2P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 16,
+      "fecha": "2026-07-31",
+      "unidad": "Unidad VI - Sistema Digestivo",
+      "contenido": "Sistema Digestivo I",
+      "evaluacion": "ABP - Casos clínicos - Debate 2P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 17,
+      "fecha": "2026-08-07",
+      "unidad": "Unidad VI - Sistema Digestivo",
+      "contenido": "Sistema Digestivo II",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 18,
+      "fecha": "2026-08-14",
+      "unidad": "Unidad VI - Sistema Digestivo",
+      "contenido": "Sistema Digestivo III",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 19,
+      "fecha": "2026-08-21",
+      "unidad": "Unidad VII - Sistema Urinario",
+      "contenido": "Sistema Urinario",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 20,
+      "fecha": "2026-08-28",
+      "unidad": "Unidad VIII - Sistema Endocrino",
+      "contenido": "Sistema Endocrino",
+      "evaluacion": "ABP - Casos clínicos - Debate 1P (ABP= 5P)",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 21,
+      "fecha": "2026-09-04",
+      "unidad": "Unidad IX - Sistema Reproductor Femenino",
+      "contenido": "Sistema Reproductor Femenino",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 22,
+      "fecha": "2026-09-11",
+      "unidad": "Unidad IX - Sistema Reproductor Femenino",
+      "contenido": "Sistema Reproductor Femenino",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 23,
+      "fecha": "2026-09-18",
+      "unidad": "Segunda Etapa - Evaluación Parcial",
+      "contenido": "Examen segunda etapa",
+      "evaluacion": "Examen teórico 30P",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 24,
+      "fecha": "2026-09-25",
+      "unidad": "Segunda Etapa - Retroalimentación",
+      "contenido": "Retroalimentación",
+      "evaluacion": "",
+      "tipo_clase": "Retroalimentación",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 25,
+      "fecha": "2026-10-02",
+      "unidad": "Unidad X - Sistema Reproductor Masculino",
+      "contenido": "Sistema Reproductor Masculino",
+      "evaluacion": "Proyecto de extensión universitaria - 4P (PE/I= 4P)",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 26,
+      "fecha": "2026-10-09",
+      "unidad": "Unidad XI - Sistema Tegumentario",
+      "contenido": "Sistema Tegumentario",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 27,
+      "fecha": "2026-10-16",
+      "unidad": "Unidad XII - Sistema Nervioso Central",
+      "contenido": "Sistema Nervioso Central",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 28,
+      "fecha": "2026-10-23",
+      "unidad": "Unidad XIII - Órganos de los Sentidos",
+      "contenido": "Ojo y oído",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 29,
+      "fecha": "2026-10-30",
+      "unidad": "Unidad XIV - Embriología General",
+      "contenido": "Embriología General",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 30,
+      "fecha": "2026-11-06",
+      "unidad": "Unidad XIV - Embriología General",
+      "contenido": "Embriología General",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 31,
+      "fecha": "2026-11-13",
+      "unidad": "Unidad XIV - Embriología General",
+      "contenido": "Embriología General",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 32,
+      "fecha": "2026-11-20",
+      "unidad": "Unidad XIV - Embriología General",
+      "contenido": "Embriología General",
+      "evaluacion": "",
+      "tipo_clase": "Teórica y ABP",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 33,
+      "fecha": "2026-11-27",
+      "unidad": "Cierre de Cátedra",
+      "contenido": "Cierre / recuperatorios",
+      "evaluacion": "",
+      "tipo_clase": "Retroalimentación",
+      "etapa": "Tercera etapa"
+    }
+  ],
+  "practica": [
+    {
+      "n": 1,
+      "fecha": "2026-03-21",
+      "unidad": "Unidad I - Introducción al Laboratorio",
+      "contenido": "Bienvenida",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 2,
+      "fecha": "2026-03-28",
+      "unidad": "Unidad I - Microscopía",
+      "contenido": "Manejo de MO (Microscopio Óptico)",
+      "evaluacion": "Formativa",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 3,
+      "fecha": "2026-04-04",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Epitelio",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 4,
+      "fecha": "2026-04-11",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Glándulas",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 5,
+      "fecha": "2026-04-18",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Tejido Conectivo",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 6,
+      "fecha": "2026-04-25",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Tejido Muscular",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 7,
+      "fecha": "2026-05-02",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Tejido Nervioso",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 8,
+      "fecha": "2026-05-09",
+      "unidad": "Unidad I - Tejidos Fundamentales",
+      "contenido": "Entrega tejidos fundamentales",
+      "evaluacion": "5P",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 9,
+      "fecha": "2026-05-16",
+      "unidad": "Unidad II - Tejido Cartilaginoso",
+      "contenido": "Tejido cartilaginoso",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 10,
+      "fecha": "2026-05-23",
+      "unidad": "Unidad II - Tejido Óseo",
+      "contenido": "Tejido óseo",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 11,
+      "fecha": "2026-05-30",
+      "unidad": "Unidad II - Tejido Adiposo y Sanguíneo",
+      "contenido": "Tejido adiposo y Tejido sanguíneo",
+      "evaluacion": "TG= 5P",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 12,
+      "fecha": "2026-06-06",
+      "unidad": "Unidad III - Sistema Cardiovascular",
+      "contenido": "Cardiovascular",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 13,
+      "fecha": "2026-06-13",
+      "unidad": "Unidad IV - Sistema Linfático",
+      "contenido": "Sistema Linfático",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 14,
+      "fecha": "2026-06-20",
+      "unidad": "Unidad IV - Sistema Linfático",
+      "contenido": "Sistema Linfático",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 15,
+      "fecha": "2026-06-27",
+      "unidad": "Unidad III - Sistema Cardiovascular",
+      "contenido": "Sistema Cardiovascular",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 16,
+      "fecha": "2026-07-04",
+      "unidad": "Unidades III y IV - Cardiovascular y Linfático",
+      "contenido": "Entrega de Cardiovascular y Linfático",
+      "evaluacion": "PE / E= 5",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Primera etapa"
+    },
+    {
+      "n": 17,
+      "fecha": "2026-07-25",
+      "unidad": "Unidad V - Sistema Respiratorio",
+      "contenido": "Sistema Respiratorio",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 18,
+      "fecha": "2026-08-01",
+      "unidad": "Unidad VI - Sistema Digestivo",
+      "contenido": "Sistema Digestivo I",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 19,
+      "fecha": "2026-08-08",
+      "unidad": "Unidad VI - Sistema Digestivo",
+      "contenido": "Sistema Digestivo II",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 20,
+      "fecha": "2026-08-22",
+      "unidad": "Unidad VI - Sistema Digestivo",
+      "contenido": "Sistema Digestivo III",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 21,
+      "fecha": "2026-08-29",
+      "unidad": "Unidades V y VI - Respiratorio y Digestivo",
+      "contenido": "Entrega de Respiratorio y Digestivo",
+      "evaluacion": "E=5",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 22,
+      "fecha": "2026-09-05",
+      "unidad": "Unidades V y VI - Respiratorio y Digestivo",
+      "contenido": "Revisión de Respiratorio y Digestivo",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 23,
+      "fecha": "2026-09-12",
+      "unidad": "Unidad VII - Sistema Urinario",
+      "contenido": "Sistema Urinario",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 24,
+      "fecha": "2026-09-19",
+      "unidad": "Unidad VIII - Sistema Endocrino",
+      "contenido": "Sistema Endocrino",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 25,
+      "fecha": "2026-09-26",
+      "unidad": "Unidad IX - Sistema Reproductor Femenino",
+      "contenido": "Sistema Reproductor Femenino",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Segunda etapa"
+    },
+    {
+      "n": 26,
+      "fecha": "2026-10-03",
+      "unidad": "Unidad IX - Sistema Reproductor Femenino",
+      "contenido": "Sistema Reproductor Femenino",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 27,
+      "fecha": "2026-10-10",
+      "unidad": "Unidad X - Sistema Reproductor Masculino",
+      "contenido": "Sistema Reproductor Masculino",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 28,
+      "fecha": "2026-10-17",
+      "unidad": "Unidad XI - Sistema Tegumentario",
+      "contenido": "Sistema Tegumentario",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 29,
+      "fecha": "2026-10-24",
+      "unidad": "Unidad XII - Sistema Nervioso Central",
+      "contenido": "Sistema Nervioso Central",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 30,
+      "fecha": "2026-10-31",
+      "unidad": "Unidades VII y VIII - Revisión",
+      "contenido": "Revisión Urinario Endocrino",
+      "evaluacion": "PE",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 31,
+      "fecha": "2026-11-07",
+      "unidad": "Unidades IX y X - Revisión",
+      "contenido": "Revisión Reproductor Femenino y Masculino",
+      "evaluacion": "P5",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 32,
+      "fecha": "2026-11-14",
+      "unidad": "Tercera Etapa - Entrega",
+      "contenido": "Entrega",
+      "evaluacion": "E= 5P",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 33,
+      "fecha": "2026-11-21",
+      "unidad": "Tercera Etapa - Revisión",
+      "contenido": "Revisión",
+      "evaluacion": "",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    },
+    {
+      "n": 34,
+      "fecha": "2026-11-28",
+      "unidad": "Evaluación Final Práctica",
+      "contenido": "Examen final Práctico",
+      "evaluacion": "EX FINAL =25",
+      "tipo_clase": "Laboratorio",
+      "etapa": "Tercera etapa"
+    }
+  ],
+  "id": "upe_1f",
+  "universidad": "UPE",
+  "titulo": "1° F — Histología y Embriología",
+  "dia_teoria": "Viernes",
+  "dia_teoria_corto": "Vie",
+  "dia_practica": "Sábados",
+  "dia_practica_corto": "Sáb",
+  "nota_teoria": "Sección F · Teórica y ABP / Retroalimentación (feriados 01/05, 15/05 y 12/06 omitidos)",
+  "nota_practica": "Sección F · Laboratorio · Grupo F7"
+}

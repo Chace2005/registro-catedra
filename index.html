@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Registro de Cátedra — UPE &amp; Universidades</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --teoria: #4f46e5;
+    --teoria-soft: #eef2ff;
+    --practica: #0d9488;
+    --practica-soft: #f0fdfa;
+    --ok: #16a34a;
+    --warn-soft: #fef3c7;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 18px; }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b 55%, #0f766e);
+    color: #fff; padding: 20px 24px; border-radius: var(--radius); margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .14);
+  }
+  .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  header h1 { margin: 0; font-size: 1.38rem; font-weight: 700; }
+  header p { margin: 4px 0 0; opacity: .88; font-size: .88rem; }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .uni-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,.16); align-items: center;
+  }
+  .uni-pill {
+    border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); color: #fff;
+    padding: 7px 14px; border-radius: 999px; font-size: .86rem; font-weight: 600; cursor: pointer;
+    transition: .15s;
+  }
+  .uni-pill:hover { background: rgba(255,255,255,.22); }
+  .uni-pill.active { background: #fff; color: #1e1b4b; border-color: #fff; }
+
+  .sec-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center;
+  }
+  .sec-chip {
+    background: #fff; border: 2px solid var(--border); color: var(--text);
+    padding: 10px 16px; border-radius: 10px; font-size: .9rem; font-weight: 700;
+    cursor: pointer; transition: .15s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .sec-chip:hover { border-color: #94a3b8; }
+  .sec-chip.active { border-color: #312e81; background: #eef2ff; color: #312e81; }
+  .sec-badge {
+    font-size: .74rem; font-weight: 600; background: #e2e8f0; color: #334155;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .sec-chip.active .sec-badge { background: #c7d2fe; color: #1e1b4b; }
+
+  .btn {
+    border: 1px solid transparent; border-radius: 8px; padding: 8px 14px;
+    font-size: .86rem; font-weight: 600; cursor: pointer; transition: .15s;
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  }
+  .btn-light { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.28); }
+  .btn-light:hover { background: rgba(255,255,255,.25); }
+  .btn-teoria { background: var(--teoria); color: #fff; }
+  .btn-teoria:hover { background: #4338ca; }
+  .btn-practica { background: var(--practica); color: #fff; }
+  .btn-practica:hover { background: #0f766e; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .grid-cfg { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  label.field input, label.field select {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: .9rem; color: var(--text); background: #fff;
+  }
+  label.field input:focus, label.field select:focus { outline: 2px solid #818cf8; border-color: #6366f1; }
+
+  .info-banner {
+    background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+    padding: 9px 14px; border-radius: 8px; font-size: .84rem; margin-top: 12px;
+  }
+  .warn-banner {
+    background: var(--warn-soft); color: #92400e; border: 1px solid #fcd34d;
+    padding: 9px 14px; border-radius: 8px; font-size: .86rem; margin-top: 10px;
+  }
+  .hidden { display: none !important; }
+
+  details.defaults-box { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+  details.defaults-box summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: var(--muted); }
+  .cb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+  .cb-group { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .cb-group h4 { margin: 0 0 6px; font-size: .78rem; color: var(--text); text-transform: uppercase; letter-spacing: .03em; }
+  .cb-item { display: flex; align-items: flex-start; gap: 6px; font-size: .8rem; margin-bottom: 4px; cursor: pointer; }
+
+  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab {
+    flex: 1 1 260px; border: 2px solid var(--border); background: #fff; border-radius: var(--radius);
+    padding: 14px 16px; cursor: pointer; text-align: left; transition: .15s;
+  }
+  .tab .tab-title { font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .tab .tab-sub { font-size: .82rem; color: var(--muted); margin-top: 3px; }
+  .tab.active-teoria { border-color: var(--teoria); background: var(--teoria-soft); }
+  .tab.active-teoria .tab-title { color: var(--teoria); }
+  .tab.active-practica { border-color: var(--practica); background: var(--practica-soft); }
+  .tab.active-practica .tab-title { color: var(--practica); }
+  .bar { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar > div { height: 100%; transition: width .25s; }
+  .bar-teoria > div { background: var(--teoria); }
+  .bar-practica > div { background: var(--practica); }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar input[type="search"], .toolbar select {
+    padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .86rem; background: #fff;
+  }
+  .toggle-inline { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); cursor: pointer; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th {
+    background: #f8fafc; text-align: left; padding: 10px; font-size: .76rem;
+    text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  tr.sent-row { background: #f0fdf4; }
+  tr.sent-row td { color: #166534; }
+  .date-pill {
+    display: inline-block; font-weight: 700; font-size: .8rem; padding: 3px 8px;
+    border-radius: 6px; white-space: nowrap;
+  }
+  .pill-teoria { background: var(--teoria-soft); color: var(--teoria); }
+  .pill-practica { background: var(--practica-soft); color: var(--practica); }
+  .etapa-tag { font-size: .74rem; color: var(--muted); display: block; margin-top: 2px; }
+  .cell-input {
+    width: 100%; min-width: 150px; padding: 5px 8px; border: 1px solid transparent;
+    border-radius: 6px; font-size: .85rem; background: transparent; color: inherit;
+  }
+  .cell-input:hover { border-color: #cbd5e1; background: #fff; }
+  .cell-input:focus { border-color: #6366f1; background: #fff; outline: none; }
+  .cell-select {
+    padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: .8rem; background: #fff; color: var(--text);
+  }
+  .check-done { width: 18px; height: 18px; cursor: pointer; accent-color: var(--ok); }
+  .placeholder-card {
+    text-align: center; padding: 48px 24px; color: var(--muted);
+  }
+  .placeholder-card h2 { color: var(--text); margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>Portal de Registro de Cátedra</h1>
+        <p>Gestión rápida por universidad, sección y modalidad — Teoría y Práctica siempre independientes</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="exportarJSON()">⬇ Exportar JSON</button>
+        <button class="btn btn-light" onclick="resetearProgreso()">↺ Limpiar marcas</button>
+      </div>
+    </div>
+    <div class="uni-bar">
+      <button id="uni-upe" class="uni-pill active" onclick="switchUni('upe')">🏛️ UPE — Medicina</button>
+      <button id="uni-serrana" class="uni-pill" onclick="switchUni('serrana')">🏛️ María Serrana (próximamente)</button>
+    </div>
+  </header>
+
+  <div id="view-upe">
+    <div id="sec-bar" class="sec-bar"></div>
+
+    <section class="card">
+      <div class="grid-cfg">
+        <label class="field">
+          Docente (obligatorio)
+          <input id="cfg-docente" type="text" placeholder="Nombre del docente" oninput="saveCfg()">
+        </label>
+        <label class="field">
+          Duración Teoría
+          <input id="cfg-dur-t" type="text" placeholder="Ej.: 4hs" oninput="saveCfg()">
+        </label>
+        <label class="field">
+          Duración Práctica
+          <input id="cfg-dur-p" type="text" placeholder="Ej.: 4hs" oninput="saveCfg()">
+        </label>
+        <label class="field">
+          Modalidad
+          <select id="cfg-modalidad" onchange="saveCfg()">
+            <option value="PRESENCIAL">PRESENCIAL</option>
+            <option value="VIRTUAL A DISTANCIA">VIRTUAL A DISTANCIA</option>
+            <option value="SIN CLASES">SIN CLASES</option>
+          </select>
+        </label>
+        <label class="field">
+          Etiqueta de Grupo (Práctica — opcional)
+          <input id="cfg-grupo" type="text" placeholder="Ej.: Grupo F7 (o dejar vacío)" oninput="saveCfg()">
+        </label>
+      </div>
+
+      <div id="warn-docente" class="warn-banner hidden">
+        ⚠️ Ingresá tu nombre en <strong>Docente</strong> para incluirlo en los enlaces prellenados.
+      </div>
+
+      <div class="info-banner">
+        ℹ️ <strong>Tip rápido:</strong> Por seguridad de Google Forms, la casilla <em>"Registrar tu correo electrónico..."</em> en la Página 1 no puede pre-tildarse desde el enlace. Al abrir cada clase: <strong>1) tildá el correo → Siguiente</strong>, <strong>2) revisá y tocá Enviar</strong>.
+      </div>
+
+      <details class="defaults-box">
+        <summary>⚙️ Personalizar checkboxes por defecto (Inicio, Desarrollo, Evaluación y Recursos) de la pestaña activa</summary>
+        <div id="cb-container" class="cb-grid"></div>
+      </details>
+    </section>
+
+    <div class="tabs">
+      <button id="tab-teoria" class="tab" onclick="switchTab('teoria')">
+        <div class="tab-title">
+          <span id="lbl-teoria">📘 TEORÍA</span>
+          <span id="stat-teoria">0 / 0</span>
+        </div>
+        <div id="sub-teoria" class="tab-sub"></div>
+        <div class="bar bar-teoria"><div id="bar-teoria" style="width:0%"></div></div>
+      </button>
+      <button id="tab-practica" class="tab" onclick="switchTab('practica')">
+        <div class="tab-title">
+          <span id="lbl-practica">🔬 PRÁCTICA</span>
+          <span id="stat-practica">0 / 0</span>
+        </div>
+        <div id="sub-practica" class="tab-sub"></div>
+        <div class="bar bar-practica"><div id="bar-practica" style="width:0%"></div></div>
+      </button>
+    </div>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input id="f-search" type="search" placeholder="Buscar tema o fecha..." oninput="renderTable()">
+          <select id="f-etapa" onchange="renderTable()">
+            <option value="">Todas las etapas</option>
+            <option value="Primera etapa">Primera etapa</option>
+            <option value="Segunda etapa">Segunda etapa</option>
+            <option value="Tercera etapa">Tercera etapa</option>
+          </select>
+          <select id="f-estado" onchange="renderTable()">
+            <option value="">Todos los estados</option>
+            <option value="pendiente">Solo pendientes</option>
+            <option value="enviado">Solo enviados</option>
+          </select>
+        </div>
+        <label class="toggle-inline">
+          <input id="cfg-automark" type="checkbox" checked onchange="saveCfg()">
+          Marcar automáticamente como "enviado" al abrir el enlace
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;text-align:center">✓</th>
+              <th style="width:44px">#</th>
+              <th style="width:142px">Fecha</th>
+              <th>Unidad (editable)</th>
+              <th>Contenido (editable)</th>
+              <th style="width:155px">Tipo de Clase</th>
+              <th>Observación (editable)</th>
+              <th style="width:170px;text-align:right">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-serrana" class="card placeholder-card hidden">
+    <h2>🏛️ Universidad Privada María Serrana</h2>
+    <p>Este espacio ya está preparado para sumar tus cronogramas y formularios o planillas Excel de <strong>María Serrana</strong>.</p>
+    <p>Cuando tengas el cronograma y el enlace del formulario (o plantilla Excel), lo agregamos como un módulo más en <code>data/</code> y aparece automáticamente aquí.</p>
+  </div>
+</div>
+
+<script>
+const CATALOGO_UPE = [
+  { id: "upe_1b", label: "1° B — Histología", sub: "Lun / Mié (B5)", file: "data/upe_1b.json" },
+  { id: "upe_1f", label: "1° F — Histología", sub: "Vie / Sáb (F7)", file: "data/upe_1f.json" }
+];
+
+const ENTRIES = {
+  docente: "entry.1977535415",
+  curso: "entry.25557709",
+  asignatura: "entry.1715968052",
+  seccion: "entry.26725164",
+  modalidad: "entry.1883368672",
+  tipo_clase: "entry.930760689",
+  duracion: "entry.772876262",
+  fecha: "entry.2043673086",
+  unidad: "entry.1199307888",
+  contenido: "entry.993258389",
+  inicio: "entry.1717275882",
+  desarrollo: "entry.1058779983",
+  cierre: "entry.318699504",
+  recursos: "entry.1352727532",
+  observacion: "entry.1342667075"
+};
+
+const OPCIONES = {
+  tipo_clase: ["Teórica y ABP", "Laboratorio", "Prácticas de Simulación", "Prácticas Supervisadas", "Retroalimentación"],
+  inicio: ["Lluvia de ideas", "Preguntas claves", "Técnicas activas de indagación"],
+  desarrollo: [
+    "Clase magistral interactivo",
+    "Trabajo individual y/o grupal",
+    "Resolución de ejercicios y/o Estudio de casos",
+    "Visitas técnicas",
+    "Aprendizaje cooperativo y/o colaborativo",
+    "Defensa de Proyecto/Exposición",
+    "Trabajo de campo",
+    "Debate y/o discusión",
+    "Simulación Clínica",
+    "Elaboración de mapas mentales, cuadro sinóptico",
+    "Proyectos interdisciplinarios",
+    "E-learning (Plataforma Moodle)",
+    "Exploración bibliográfica"
+  ],
+  cierre: [
+    "Resumen colaborativo",
+    "Autoevaluación o metacognición",
+    "Conclusión interactiva",
+    "Observación y registro en lista de Cotejo, Escala o Rúbrica",
+    "Análisis de tareas"
+  ],
+  recursos: [
+    "Plataforma institucional",
+    "Materiales didácticos digitales",
+    "Videoconferencia",
+    "Computadora",
+    "Internet",
+    "Vídeo",
+    "Celular",
+    "Materiales bibliográficos impresos",
+    "Pizarra",
+    "Instrumentos de laboratorio",
+    "Cañón proyector"
+  ]
+};
+
+let activeUni = "upe";
+let activeSecId = "upe_1b";
+let activeTab = "teoria";
+let baseData = {};
+let states = {};
+
+function storeKey(secId) {
+  return `portal_registro_catedra_${secId}_v1`;
+}
+
+function loadSecState(secId, initial) {
+  try {
+    const raw = localStorage.getItem(storeKey(secId));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        ...initial,
+        config: { ...initial.config, ...(parsed.config || {}) },
+        teoria: parsed.teoria || structuredClone(initial.teoria),
+        practica: parsed.practica || structuredClone(initial.practica),
+        sent: parsed.sent || { teoria: {}, practica: {} }
+      };
+    }
+  } catch (e) {}
+  return {
+    ...structuredClone(initial),
+    config: { automark: true, ...structuredClone(initial.config) },
+    sent: { teoria: {}, practica: {} }
+  };
+}
+
+function cur() {
+  return states[activeSecId];
+}
+
+function persist() {
+  try { localStorage.setItem(storeKey(activeSecId), JSON.stringify(cur())); } catch (e) {}
+}
+
+function switchUni(uni) {
+  activeUni = uni;
+  document.getElementById("uni-upe").classList.toggle("active", uni === "upe");
+  document.getElementById("uni-serrana").classList.toggle("active", uni === "serrana");
+  document.getElementById("view-upe").classList.toggle("hidden", uni !== "upe");
+  document.getElementById("view-serrana").classList.toggle("hidden", uni !== "serrana");
+}
+
+function renderSecBar() {
+  const bar = document.getElementById("sec-bar");
+  bar.innerHTML = CATALOGO_UPE.map(sec => {
+    const st = states[sec.id];
+    let badge = sec.sub;
+    if (st) {
+      const done = st.teoria.filter(x => st.sent.teoria[x.fecha]).length + st.practica.filter(x => st.sent.practica[x.fecha]).length;
+      const tot = st.teoria.length + st.practica.length;
+      badge = `${sec.sub} · ${done}/${tot}`;
+    }
+    return `<button class="sec-chip ${sec.id === activeSecId ? "active" : ""}" onclick="selectSection('${sec.id}')">
+      <span>${sec.label}</span>
+      <span class="sec-badge">${badge}</span>
+    </button>`;
+  }).join("");
+}
+
+function selectSection(secId) {
+  activeSecId = secId;
+  const st = cur();
+  document.getElementById("lbl-teoria").textContent = `📘 TEORÍA — ${st.dia_teoria}`;
+  document.getElementById("sub-teoria").textContent = st.nota_teoria || "";
+  document.getElementById("lbl-practica").textContent = `🔬 PRÁCTICA — ${st.dia_practica}`;
+  document.getElementById("sub-practica").textContent = st.nota_practica || "";
+  syncCfgInputs();
+  renderSecBar();
+  updateStats();
+  switchTab(activeTab);
+}
+
+function defaultObs(item, tipo) {
+  if (item.observacion !== undefined) return item.observacion;
+  const ev = (item.evaluacion || "").trim();
+  if (tipo === "teoria") return ev ? `Evaluación: ${ev}` : "";
+  const g = (cur().config.grupo_practica || "").trim();
+  if (g && ev) return `${g} — Evaluación: ${ev}`;
+  if (g) return g;
+  return ev ? `Evaluación: ${ev}` : "";
+}
+
+function formatFecha(iso, tipo) {
+  const [y, m, d] = iso.split("-");
+  const pref = tipo === "teoria" ? cur().dia_teoria_corto : cur().dia_practica_corto;
+  return `${pref} ${d}/${m}/${y}`;
+}
+
+function buildPrefillUrl(item, tipo) {
+  const st = cur();
+  const cfg = st.config;
+  const esT = tipo === "teoria";
+  const dur = esT ? cfg.duracion_teoria : cfg.duracion_practica;
+  const inicio = [...(esT ? cfg.inicio_teoria : cfg.inicio_practica)];
+  const desarrollo = [...(esT ? cfg.desarrollo_teoria : cfg.desarrollo_practica)];
+  const cierre = [...(esT ? cfg.cierre_teoria : cfg.cierre_practica)];
+  const recursos = [...(esT ? cfg.recursos_teoria : cfg.recursos_practica)];
+
+  const ev = (item.evaluacion || "").toLowerCase();
+  if (esT) {
+    if ((ev.includes("abp") || ev.includes("casos")) && !desarrollo.includes("Resolución de ejercicios y/o Estudio de casos")) {
+      desarrollo.push("Resolución de ejercicios y/o Estudio de casos");
+    }
+    if ((ev.includes("abp") || ev.includes("casos")) && !cierre.includes("Observación y registro en lista de Cotejo, Escala o Rúbrica")) {
+      cierre.push("Observación y registro en lista de Cotejo, Escala o Rúbrica");
+    }
+    if (ev.includes("debate") && !desarrollo.includes("Debate y/o discusión")) {
+      desarrollo.push("Debate y/o discusión");
+    }
+    if (ev.includes("proyecto") && !desarrollo.includes("Proyectos interdisciplinarios")) {
+      desarrollo.push("Proyectos interdisciplinarios");
+    }
+  }
+
+  const params = new URLSearchParams();
+  params.append("usp", "pp_url");
+  if ((cfg.docente || "").trim()) params.append(ENTRIES.docente, cfg.docente.trim());
+  params.append(ENTRIES.curso, cfg.curso);
+  params.append(ENTRIES.asignatura, cfg.asignatura);
+  params.append(ENTRIES.seccion, cfg.seccion);
+  params.append(ENTRIES.modalidad, cfg.modalidad);
+  params.append(ENTRIES.tipo_clase, item.tipo_clase);
+  params.append(ENTRIES.duracion, dur);
+  params.append(ENTRIES.fecha, item.fecha);
+  params.append(ENTRIES.unidad, item.unidad);
+  params.append(ENTRIES.contenido, item.contenido);
+  inicio.forEach(v => params.append(ENTRIES.inicio, v));
+  desarrollo.forEach(v => params.append(ENTRIES.desarrollo, v));
+  cierre.forEach(v => params.append(ENTRIES.cierre, v));
+  recursos.forEach(v => params.append(ENTRIES.recursos, v));
+  const obs = defaultObs(item, tipo).trim();
+  if (obs) params.append(ENTRIES.observacion, obs);
+
+  return `https://docs.google.com/forms/d/e/${st.form_id}/viewform?${params.toString()}`;
+}
+
+function syncCfgInputs() {
+  const cfg = cur().config;
+  document.getElementById("cfg-docente").value = cfg.docente || "";
+  document.getElementById("cfg-dur-t").value = cfg.duracion_teoria || "4hs";
+  document.getElementById("cfg-dur-p").value = cfg.duracion_practica || "4hs";
+  document.getElementById("cfg-modalidad").value = cfg.modalidad || "PRESENCIAL";
+  document.getElementById("cfg-grupo").value = cfg.grupo_practica || "";
+  document.getElementById("cfg-automark").checked = cfg.automark !== false;
+  document.getElementById("warn-docente").classList.toggle("hidden", !!(cfg.docente || "").trim());
+}
+
+function saveCfg() {
+  const cfg = cur().config;
+  cfg.docente = document.getElementById("cfg-docente").value;
+  cfg.duracion_teoria = document.getElementById("cfg-dur-t").value || "4hs";
+  cfg.duracion_practica = document.getElementById("cfg-dur-p").value || "4hs";
+  cfg.modalidad = document.getElementById("cfg-modalidad").value;
+  cfg.grupo_practica = document.getElementById("cfg-grupo").value;
+  cfg.automark = document.getElementById("cfg-automark").checked;
+  document.getElementById("warn-docente").classList.toggle("hidden", !!cfg.docente.trim());
+  persist();
+  renderTable();
+}
+
+function renderCheckboxes() {
+  const cfg = cur().config;
+  const suf = activeTab === "teoria" ? "teoria" : "practica";
+  const sections = [
+    ["inicio", "Inicio (Indagación)"],
+    ["desarrollo", "Desarrollo (Estrategia)"],
+    ["cierre", "Cierre (Evaluación)"],
+    ["recursos", "Recursos didácticos"]
+  ];
+  document.getElementById("cb-container").innerHTML = sections.map(([key, title]) => {
+    const selected = cfg[`${key}_${suf}`] || [];
+    const items = OPCIONES[key].map(opt => {
+      const checked = selected.includes(opt) ? "checked" : "";
+      const safe = opt.replace(/"/g, "&quot;");
+      return `<label class="cb-item"><input type="checkbox" ${checked} onchange="toggleDefaultCb('${key}_${suf}', '${safe}', this.checked)"> <span>${opt}</span></label>`;
+    }).join("");
+    return `<div class="cb-group"><h4>${title}</h4>${items}</div>`;
+  }).join("");
+}
+
+function toggleDefaultCb(cfgKey, val, checked) {
+  const cfg = cur().config;
+  const arr = cfg[cfgKey] || [];
+  if (checked && !arr.includes(val)) arr.push(val);
+  if (!checked) cfg[cfgKey] = arr.filter(x => x !== val);
+  persist();
+}
+
+function updateStats() {
+  const st = cur();
+  ["teoria", "practica"].forEach(tipo => {
+    const total = st[tipo].length;
+    const done = st[tipo].filter(it => st.sent[tipo][it.fecha]).length;
+    document.getElementById(`stat-${tipo}`).textContent = `${done} / ${total}`;
+    document.getElementById(`bar-${tipo}`).style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+  });
+  renderSecBar();
+}
+
+function switchTab(tipo) {
+  activeTab = tipo;
+  document.getElementById("tab-teoria").className = "tab" + (tipo === "teoria" ? " active-teoria" : "");
+  document.getElementById("tab-practica").className = "tab" + (tipo === "practica" ? " active-practica" : "");
+  renderCheckboxes();
+  renderTable();
+}
+
+function updateField(tipo, n, field, val) {
+  const item = cur()[tipo].find(x => x.n === n);
+  if (item) {
+    item[field] = val;
+    persist();
+  }
+}
+
+function toggleSent(tipo, fecha, checked) {
+  const st = cur();
+  if (checked) st.sent[tipo][fecha] = true;
+  else delete st.sent[tipo][fecha];
+  persist();
+  updateStats();
+  renderTable();
+}
+
+function abrirForm(tipo, n) {
+  const st = cur();
+  const item = st[tipo].find(x => x.n === n);
+  if (!item) return;
+  if (!(st.config.docente || "").trim()) {
+    alert("Primero escribí tu nombre en el campo 'Docente' arriba.");
+    document.getElementById("cfg-docente").focus();
+    return;
+  }
+  window.open(buildPrefillUrl(item, tipo), "_blank", "noopener");
+  if (st.config.automark) {
+    st.sent[tipo][item.fecha] = true;
+    persist();
+    updateStats();
+    renderTable();
+  }
+}
+
+function renderTable() {
+  const st = cur();
+  const q = (document.getElementById("f-search").value || "").toLowerCase().trim();
+  const etapa = document.getElementById("f-etapa").value;
+  const estado = document.getElementById("f-estado").value;
+  const list = st[activeTab];
+  const pillCls = activeTab === "teoria" ? "pill-teoria" : "pill-practica";
+  const btnCls = activeTab === "teoria" ? "btn-teoria" : "btn-practica";
+
+  const rows = list.filter(it => {
+    const isSent = !!st.sent[activeTab][it.fecha];
+    if (etapa && it.etapa !== etapa) return false;
+    if (estado === "pendiente" && isSent) return false;
+    if (estado === "enviado" && !isSent) return false;
+    if (q) {
+      const hay = `${it.fecha} ${it.unidad} ${it.contenido} ${defaultObs(it, activeTab)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  document.getElementById("tbody").innerHTML = rows.map(it => {
+    const isSent = !!st.sent[activeTab][it.fecha];
+    const obs = defaultObs(it, activeTab);
+    const optsHtml = OPCIONES.tipo_clase.map(o => `<option value="${esc(o)}" ${it.tipo_clase === o ? "selected" : ""}>${esc(o)}</option>`).join("");
+    return `
+      <tr class="${isSent ? "sent-row" : ""}">
+        <td style="text-align:center">
+          <input class="check-done" type="checkbox" ${isSent ? "checked" : ""} onchange="toggleSent('${activeTab}','${it.fecha}',this.checked)">
+        </td>
+        <td><strong>${String(it.n).padStart(2, "0")}</strong></td>
+        <td>
+          <span class="date-pill ${pillCls}">${formatFecha(it.fecha, activeTab)}</span>
+          <span class="etapa-tag">${esc(it.etapa)}</span>
+        </td>
+        <td><input class="cell-input" value="${esc(it.unidad)}" onchange="updateField('${activeTab}',${it.n},'unidad',this.value)"></td>
+        <td><input class="cell-input" value="${esc(it.contenido)}" onchange="updateField('${activeTab}',${it.n},'contenido',this.value)"></td>
+        <td><select class="cell-select" onchange="updateField('${activeTab}',${it.n},'tipo_clase',this.value)">${optsHtml}</select></td>
+        <td><input class="cell-input" value="${esc(obs)}" onchange="updateField('${activeTab}',${it.n},'observacion',this.value)"></td>
+        <td style="text-align:right">
+          <button class="btn ${btnCls}" onclick="abrirForm('${activeTab}',${it.n})">Abrir formulario ↗</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function exportarJSON() {
+  const st = cur();
+  const out = { ...st };
+  delete out.sent;
+  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${activeSecId}.json`;
+  a.click();
+}
+
+function resetearProgreso() {
+  if (!confirm(`¿Seguro que querés limpiar todas las marcas de 'enviado' de ${cur().titulo}?`)) return;
+  cur().sent = { teoria: {}, practica: {} };
+  persist();
+  updateStats();
+  renderTable();
+}
+
+async function init() {
+  for (const sec of CATALOGO_UPE) {
+    const res = await fetch(sec.file);
+    const data = await res.json();
+    baseData[sec.id] = data;
+    states[sec.id] = loadSecState(sec.id, data);
+  }
+  selectSection(activeSecId);
+}
+
+init();
+</script>
+</body>
+</html>
