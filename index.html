@@ -301,7 +301,11 @@
 
 <script>
 const CATALOGO_UPE = [
+  { id: "upe_1a", label: "1° A — Histología", sub: "Vie / Lun", file: "data/upe_1a.json" },
   { id: "upe_1b", label: "1° B — Histología", sub: "Lun / Mié (B5)", file: "data/upe_1b.json" },
+  { id: "upe_1c", label: "1° C — Histología", sub: "Mié / Mar", file: "data/upe_1c.json" },
+  { id: "upe_1d", label: "1° D — Histología", sub: "Mar / Jue", file: "data/upe_1d.json" },
+  { id: "upe_1e", label: "1° E — Histología", sub: "Jue / Vie", file: "data/upe_1e.json" },
   { id: "upe_1f", label: "1° F — Histología", sub: "Vie / Sáb (F7)", file: "data/upe_1f.json" }
 ];
 
@@ -373,14 +377,17 @@ function storeKey(secId) {
   return `portal_registro_catedra_${secId}_v1`;
 }
 
+const GLOBAL_DOCENTE_KEY = "portal_registro_catedra_docente_v1";
+
 function loadSecState(secId, initial) {
+  const globalDocente = (() => { try { return localStorage.getItem(GLOBAL_DOCENTE_KEY) || ""; } catch (e) { return ""; } })();
   try {
     const raw = localStorage.getItem(storeKey(secId));
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
         ...initial,
-        config: { ...initial.config, ...(parsed.config || {}) },
+        config: { ...initial.config, ...(parsed.config || {}), docente: (parsed.config && parsed.config.docente) || globalDocente || initial.config.docente || "" },
         teoria: parsed.teoria || structuredClone(initial.teoria),
         practica: parsed.practica || structuredClone(initial.practica),
         sent: parsed.sent || { teoria: {}, practica: {} }
@@ -389,7 +396,7 @@ function loadSecState(secId, initial) {
   } catch (e) {}
   return {
     ...structuredClone(initial),
-    config: { automark: true, ...structuredClone(initial.config) },
+    config: { automark: true, ...structuredClone(initial.config), docente: globalDocente || initial.config.docente || "" },
     sent: { teoria: {}, practica: {} }
   };
 }
@@ -518,6 +525,8 @@ function syncCfgInputs() {
 function saveCfg() {
   const cfg = cur().config;
   cfg.docente = document.getElementById("cfg-docente").value;
+  try { localStorage.setItem(GLOBAL_DOCENTE_KEY, cfg.docente); } catch (e) {}
+  Object.values(states).forEach(st => { if (st && st.config) st.config.docente = cfg.docente; });
   cfg.duracion_teoria = document.getElementById("cfg-dur-t").value || "4hs";
   cfg.duracion_practica = document.getElementById("cfg-dur-p").value || "4hs";
   cfg.modalidad = document.getElementById("cfg-modalidad").value;

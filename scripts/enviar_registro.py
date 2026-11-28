@@ -195,7 +195,7 @@ def enviar_a_google_forms(form_id: str, item: dict, tipo: str, cfg: dict, fbzx: 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Envío rápido o enlaces prellenados para Registro de Cátedra UPE.")
-    parser.add_argument("--seccion", choices=["1b", "1f"], default="1b", help="Sección UPE: 1b o 1f.")
+    parser.add_argument("--seccion", choices=["1a", "1b", "1c", "1d", "1e", "1f"], default="1a", help="Sección UPE: 1a..1f.")
     parser.add_argument("--archivo", default="", help="Ruta personalizada a un archivo JSON en data/.")
     parser.add_argument("--tipo", choices=["teoria", "practica"], required=True)
     parser.add_argument("--docente", default="")

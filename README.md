@@ -4,8 +4,12 @@ Portal web estático (GitHub Pages) para acelerar el llenado de registros docent
 
 ## Universidades y Secciones activas
 - **UPE — Medicina (Histología y Embriología)**
-  - **1° B**: Teoría (Lunes, 34 clases) y Práctica (Miércoles, 34 clases) — [`data/upe_1b.json`](data/upe_1b.json)
-  - **1° F**: Teoría (Viernes, 33 clases, sin feriados) y Práctica (Sábados, Grupo F7, 34 clases) — [`data/upe_1f.json`](data/upe_1f.json)
+  - **1° A**: Teoría (Viernes, 33 clases) y Práctica (Lunes, 34 clases) — [`data/upe_1a.json`](data/upe_1a.json)
+  - **1° B**: Teoría (Lunes, 34 clases) y Práctica (Miércoles, Grupo B5, 34 clases) — [`data/upe_1b.json`](data/upe_1b.json)
+  - **1° C**: Teoría (Miércoles, 34 clases) y Práctica (Martes, 34 clases) — [`data/upe_1c.json`](data/upe_1c.json)
+  - **1° D**: Teoría (Martes, 34 clases) y Práctica (Jueves, 33 clases) — [`data/upe_1d.json`](data/upe_1d.json)
+  - **1° E**: Teoría (Jueves, 34 clases) y Práctica (Viernes, 32 clases) — [`data/upe_1e.json`](data/upe_1e.json)
+  - **1° F**: Teoría (Viernes, 33 clases) y Práctica (Sábados, Grupo F7, 34 clases) — [`data/upe_1f.json`](data/upe_1f.json)
 - **Universidad Privada María Serrana**: módulo preparado para agregar sus cronogramas y formularios o planillas Excel.
 
 ## Uso web (GitHub Pages)
